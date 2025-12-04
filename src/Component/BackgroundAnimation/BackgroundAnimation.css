@@ -1,0 +1,105 @@
+.night-container {
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0c1b3a, #000822);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---- Stars ---- */
+.stars, .twinkle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-repeat: repeat;
+  z-index: 1;
+}
+
+/* Tiny stars layer */
+.stars {
+  background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                    radial-gradient(1px 1px at 200px 100px, #fff, transparent),
+                    radial-gradient(1px 1px at 400px 200px, #fff, transparent),
+                    radial-gradient(2px 2px at 600px 50px, #ffdeb8, transparent),
+                    radial-gradient(1px 1px at 800px 300px, #fff, transparent);
+  animation: starMove 140s linear infinite;
+}
+
+@keyframes starMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+/* Twinkling layer */
+.twinkle {
+  background: transparent
+    url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation: twinkle 5s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 0.8; }
+}
+
+/* ---- Paper plane images ---- */
+.plane {
+  position: absolute;
+  width: 70px;
+  opacity: 0.9;
+  z-index: 5;
+}
+
+/* Plane 1 */
+.plane1 {
+  top: 60%;
+  left: -100px;
+  animation: fly1 18s linear infinite;
+}
+
+/* Plane 2 */
+.plane2 {
+  top: 30%;
+  left: -150px;
+  animation: fly2 22s linear infinite;
+}
+
+/* Plane 3 */
+.plane3 {
+  top: 10%;
+  left: -120px;
+  width: 55px;
+  animation: fly3 26s linear infinite;
+}
+
+/* Plane 4 */
+.plane4 {
+  top: 75%;
+  left: -200px;
+  width: 60px;
+  animation: fly4 20s linear infinite;
+}
+
+/* ---- Flying animations ---- */
+
+@keyframes fly1 {
+  from { transform: translateX(0) rotate(5deg); }
+  to { transform: translateX(140vw) rotate(-10deg); }
+}
+
+@keyframes fly2 {
+  from { transform: translateX(0) rotate(-5deg); }
+  to { transform: translateX(150vw) rotate(15deg); }
+}
+
+@keyframes fly3 {
+  from { transform: translateX(0) rotate(0deg); }
+  to { transform: translateX(160vw) rotate(10deg); }
+}
+
+@keyframes fly4 {
+  from { transform: translateX(0) rotate(12deg); }
+  to { transform: translateX(150vw) rotate(-5deg); }
+}
